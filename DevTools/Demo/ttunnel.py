@@ -5,7 +5,7 @@
 
 import requests
 
-url = "https://cdrapi-dev.cancer.gov"
+url = "https://cdrapi.rksystems.com"
 request = """\
 <CdrCommandSet>
  <SessionId>guest</SessionId>

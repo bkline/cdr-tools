@@ -13,7 +13,6 @@ import os
 
 CLIENT_FILES_DIR = len(sys.argv) > 1 and sys.argv[1] or cdr.CLIENT_FILES_DIR
 MANIFEST_PATH = f"{CLIENT_FILES_DIR}/{cdr.MANIFEST_NAME}"
-IS_WINDOWS = True if "windows" in platform.platform().lower() else False
 
 
 class File:
@@ -139,15 +138,13 @@ def refresh_manifest(where):
     root.append(filelist)
     xml = etree.tostring(root, pretty_print=True, encoding="unicode")
     write_manifest(xml)
-    if IS_WINDOWS:
-        command = f"{cdr.BASEDIR}/bin/fix-permissions.cmd {CLIENT_FILES_DIR}"
-        command = command.replace("/", os.path.sep)
-        print("fixing permissions...")
-        result = cdr.run_command(command, merge_output=True)
-        if result.returncode:
-            print(f"return code: {result.returncode}")
-        if result.stdout:
-            print(result.stdout)
+    command = f"{cdr.FIX_PERMISSIONS} {CLIENT_FILES_DIR}"
+    print("fixing permissions...")
+    result = cdr.run_command(command, merge_output=True)
+    if result.returncode:
+        print(f"return code: {result.returncode}")
+    if result.stdout:
+        print(result.stdout)
 
 
 if __name__ == "__main__":

@@ -37,15 +37,15 @@ Example usage:
 
 ```build-cdr.py oersted```
 
-All of the build tools log their processing activity in `d:/cdr/logs/build.log`.
+All of the build tools log their processing activity in `/usr/local/cdr/logs/build.log`.
 
 ## Check
 
-The build script will have created a deployment set under `d:/tmp/builds`
+The build script will have created a deployment set under `/tmp/builds`
 (unless the location has been overridden on the command line). For example:
 
 ```
-d:/tmp/builds/oersted-20220224095047
+/tmp/builds/oersted-20220224095047
 ```
 
 In many cases it will be useful to compare the build set with the live

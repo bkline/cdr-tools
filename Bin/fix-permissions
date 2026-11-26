@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# Determine target
+if [ -z "$1" ]; then
+    TARGET="."
+else
+    TARGET="$1"
+fi
+
+echo "setting permissions for $TARGET ..."
+chmod -R 777 "$TARGET" && echo "permissions fixed"
